@@ -83,17 +83,34 @@
     word-break: keep-all;
   }
 
-  /* ---------- 페이지 폭 ---------- */
+  /* ---------- 페이지 폭 · 템플릿 프레임 ---------- */
   .page {
-    width: 100%;
-    max-width: 460px;
-    margin: 0 auto;
-    padding: 0 18px 42px;
+    position: relative;
+    width: calc(100% - 30px);
+    max-width: 466px;
+    margin: 16px auto 28px;
+    padding: 26px 15px 30px;
+    background: linear-gradient(180deg, #FFFDF9 0%, #FCF6ED 58%, #F9F1E5 100%);
+    border: 1px solid #DECBB4;
+    border-radius: 26px;
+    box-shadow:
+      0 0 0 5px rgba(255, 253, 249, 0.55),
+      0 22px 46px -26px rgba(120, 88, 58, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  /* 안쪽 이중 헤어라인 — 종이 카드처럼 보이는 얇은 템플릿 선 */
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(212, 186, 155, 0.72);
+    border-radius: 20px;
+    pointer-events: none;
   }
 
   /* ---------- 프로필 ---------- */
   .profile {
-    padding: 30px 4px 6px;
+    padding: 4px 2px 6px;
     text-align: center;
   }
   .avatar {
@@ -290,8 +307,19 @@
     letter-spacing: 0.02em;
   }
 
+  /* 좁은 화면(320~359px)에서는 프레임 여백만 살짝 줄여 카드 폭을 지킨다 */
+  @media (max-width: 359px) {
+    .page {
+      width: calc(100% - 18px);
+      padding: 22px 11px 26px;
+      border-radius: 22px;
+    }
+    .page::before { inset: 5px; border-radius: 17px; }
+    .card { padding: 14px 14px 14px; }
+  }
+
   @media (min-width: 461px) {
-    .page { padding-left: 22px; padding-right: 22px; }
+    .page { padding-left: 20px; padding-right: 20px; }
     .card { padding: 20px 20px 18px; }
     .card__title { font-size: 16.5px; }
     .card__thumb { width: 84px; height: 84px; }
